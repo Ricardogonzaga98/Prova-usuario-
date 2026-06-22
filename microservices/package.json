@@ -1,0 +1,16 @@
+{
+  "name": "microservices-sistema-usuarios",
+  "version": "1.0.0",
+  "description": "Sistema de usuários com microsserviços: API Gateway + Auth Service + User Service",
+  "scripts": {
+    "install:all": "cd api-gateway && npm install && cd ../auth-service && npm install && cd ../user-service && npm install",
+    "start:gateway": "cd api-gateway && npm start",
+    "start:auth": "cd auth-service && npm start",
+    "start:users": "cd user-service && npm start",
+    "start:all": "concurrently \"npm run start:auth\" \"npm run start:users\" \"npm run start:gateway\"",
+    "dev:all": "concurrently --names 'GATEWAY,AUTH,USER' --prefix-colors 'cyan,yellow,green' \"cd api-gateway && node src/server.js\" \"cd auth-service && node src/server.js\" \"cd user-service && node src/server.js\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
